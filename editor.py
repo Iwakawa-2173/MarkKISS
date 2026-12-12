@@ -47,7 +47,7 @@ from locales import LANGUAGES, tr
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 KATEX_DIR = os.path.join(BASE_DIR, "katex")
 CONFIG_FILE = os.path.join(BASE_DIR, "config.json")
-APP_VERSION = "1.0"
+APP_VERSION = "3.1"
 APP_NAME = "MarkKISS"
 
 DEFAULT_SETTINGS = {
@@ -647,6 +647,12 @@ class DocumentTab(QWidget):
             QWebEngineSettings.WebAttribute.ShowScrollBars, False
         )
         right_l.addWidget(self.preview)
+        self.preview.settings().setAttribute(
+            QWebEngineSettings.WebAttribute.LocalContentCanAccessRemoteUrls, True
+        )
+        self.preview.settings().setAttribute(
+            QWebEngineSettings.WebAttribute.LocalContentCanAccessFileUrls, True
+        )
 
         self.splitter.addWidget(left)
         self.splitter.addWidget(right)
